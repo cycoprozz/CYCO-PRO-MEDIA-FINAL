@@ -1006,3 +1006,22 @@ body.menu-open .menu-overlay {
     transform: none;
   }
 }
+
+
+/* Client Portal header link */
+.portal-link {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--ink);
+  margin-left: auto;
+  margin-right: 16px;
+  padding: 8px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  transition: border-color .25s ease, background .25s ease;
+}
+.portal-link:hover { border-color: var(--ink); }
+.site-header .brand { margin-right: 0; }
