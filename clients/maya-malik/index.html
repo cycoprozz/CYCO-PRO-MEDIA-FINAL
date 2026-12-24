@@ -63,7 +63,6 @@
 .guest-chev svg { width: 22px; height: 22px; }
 .guest-card.open .guest-chev { transform: rotate(180deg); }
 .guest-expand { max-height: 0; overflow: hidden; transition: max-height .6s ease; }
-.guest-expand.open { max-height: 9000px; }
 @media (max-width: 640px) { .guest-strip img { height: 118px; } .guest-card-label .t { font-size: 1.35rem; } .guest-card-shade { padding: 14px 16px; } }
 .gal-foot { text-align: center; color: #6B6B78; padding: 70px 24px 60px; font-size: .95rem; }
 .gal-foot .sig { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; color: #14141C; display: block; margin-bottom: 6px; }
@@ -147,12 +146,23 @@ document.getElementById('lb').addEventListener('click', function(e){ if(e.target
   var exp = document.getElementById('guest-expand');
   var hint = document.getElementById('guest-card-hint');
   if (!card || !exp) return;
+  var timer = null;
   card.addEventListener('click', function () {
     var open = exp.classList.toggle('open');
     card.classList.toggle('open', open);
     card.setAttribute('aria-expanded', open ? 'true' : 'false');
-    exp.style.maxHeight = open ? exp.scrollHeight + 'px' : '0px';
     if (hint) hint.textContent = open ? 'Tap to close' : 'Tap to open';
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (open) {
+      exp.style.maxHeight = exp.scrollHeight + 'px';
+      timer = setTimeout(function () {
+        if (exp.classList.contains('open')) exp.style.maxHeight = 'none';
+      }, 700);
+    } else {
+      exp.style.maxHeight = exp.scrollHeight + 'px';
+      void exp.offsetHeight;
+      exp.style.maxHeight = '0px';
+    }
   });
 })();
 </script>
