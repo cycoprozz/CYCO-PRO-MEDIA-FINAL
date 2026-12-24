@@ -62,9 +62,8 @@
 .guest-chev { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #B76E79; color: #fff; display: flex; align-items: center; justify-content: center; transition: transform .35s ease; margin-left: 16px; }
 .guest-chev svg { width: 22px; height: 22px; }
 .guest-card.open .guest-chev { transform: rotate(180deg); }
-.guest-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s ease; }
-.guest-expand > div { overflow: hidden; min-height: 0; }
-.guest-expand.open { grid-template-rows: 1fr; }
+.guest-expand { max-height: 0; overflow: hidden; transition: max-height .6s ease; }
+.guest-expand.open { max-height: 9000px; }
 @media (max-width: 640px) { .guest-strip img { height: 118px; } .guest-card-label .t { font-size: 1.35rem; } .guest-card-shade { padding: 14px 16px; } }
 .gal-foot { text-align: center; color: #6B6B78; padding: 70px 24px 60px; font-size: .95rem; }
 .gal-foot .sig { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; color: #14141C; display: block; margin-bottom: 6px; }
@@ -152,6 +151,7 @@ document.getElementById('lb').addEventListener('click', function(e){ if(e.target
     var open = exp.classList.toggle('open');
     card.classList.toggle('open', open);
     card.setAttribute('aria-expanded', open ? 'true' : 'false');
+    exp.style.maxHeight = open ? exp.scrollHeight + 'px' : '0px';
     if (hint) hint.textContent = open ? 'Tap to close' : 'Tap to open';
   });
 })();
