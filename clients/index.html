@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAFAF8">
+<title>Client Portal | CYCO PRO MEDIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="icon" type="image/png" href="../images/logo.png">
+<link rel="stylesheet" href="../css/styles.css?v=9">
+<style>
+.portal-wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.portal-hero { text-align: center; padding: 84px 24px 30px; }
+.portal-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.05; margin: 0 0 14px; color: #14141C; }
+.portal-hero .sub { color: #6B6B78; font-size: 1.05rem; }
+.portal-hero .rule { width: 64px; height: 2px; margin: 26px auto 0; background: linear-gradient(90deg, #00C4F5, #6E4CF5); }
+.g-card { display: block; max-width: 880px; margin: 44px auto 90px; text-decoration: none; border: 1px solid #E8E8EE; border-radius: 18px; overflow: hidden; background: #fff; transition: box-shadow .3s ease, transform .3s ease; }
+.g-card:hover { box-shadow: 0 24px 60px rgba(20,20,28,.14); transform: translateY(-3px); }
+.g-card img.cover { width: 100%; height: 440px; object-fit: cover; display: block; }
+.g-card .meta { display: block; padding: 28px 32px 32px; text-align: center; }
+.g-card .meta h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.1rem; font-weight: 600; margin: 0 0 6px; color: #14141C; }
+.g-card .meta p { color: #6B6B78; margin: 0 0 18px; }
+.btn { display: inline-block; padding: 12px 30px; border-radius: 999px; background: linear-gradient(90deg, #00B8E8, #5B3CE8); color: #fff; font-weight: 600; font-size: .95rem; }
+.gal-hero { text-align: center; padding: 64px 24px 8px; }
+.gal-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 10px; color: #14141C; }
+.gal-hero p { color: #6B6B78; margin: 0; }
+.gal-cover { max-width: 1160px; margin: 34px auto 0; padding: 0 24px; }
+.gal-cover img { width: 100%; max-height: 78vh; object-fit: cover; border-radius: 16px; display: block; }
+.sec-nav { position: sticky; top: 60px; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #E8E8EE; margin-top: 40px; }
+.sec-nav .in { max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; }
+.sec-nav a { color: #6B6B78; text-decoration: none; font-size: .9rem; font-weight: 500; }
+.sec-nav a:hover { color: #14141C; }
+.gal-sec { max-width: 1160px; margin: 0 auto; padding: 54px 24px 6px; }
+.gal-sec h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 600; margin: 0 0 4px; color: #14141C; }
+.gal-sec .count { color: #6B6B78; font-size: .9rem; margin-bottom: 20px; }
+.masonry { columns: 3 300px; column-gap: 16px; }
+.tile { position: relative; margin: 0 0 16px; break-inside: avoid; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: #F4F4F7; }
+.tile img { width: 100%; display: block; }
+.tile .dl { position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%; background: rgba(20,20,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .25s ease; }
+.tile:hover .dl, .tile:focus-within .dl { opacity: 1; }
+@media (hover: none) { .tile .dl { opacity: .92; } }
+.lb { position: fixed; inset: 0; z-index: 200; background: rgba(12,12,16,.96); display: none; align-items: center; justify-content: center; }
+.lb.open { display: flex; }
+.lb img { max-width: 94vw; max-height: 88vh; border-radius: 8px; }
+.lb button { position: absolute; background: rgba(255,255,255,.1); color: #fff; border: none; border-radius: 50%; width: 46px; height: 46px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.lb .close { top: 18px; right: 18px; }
+.lb .prev { left: 14px; top: 50%; margin-top: -23px; }
+.lb .next { right: 14px; top: 50%; margin-top: -23px; }
+.lb .get { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); border-radius: 999px; padding: 0 24px; height: 44px; background: linear-gradient(90deg, #00B8E8, #5B3CE8); font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: .92rem; text-decoration: none; color: #fff; display: flex; align-items: center; }
+.gal-foot { text-align: center; color: #6B6B78; padding: 70px 24px 60px; font-size: .95rem; }
+.gal-foot .sig { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; color: #14141C; display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="CYCO PRO MEDIA home">
+    <span class="brand__chip"><img src="../images/logo.png" alt="" width="34" height="34"></span>
+    <span class="brand__name">CYCO PRO MEDIA</span>
+  </a>
+  <a href="../contact.html" style="font-weight:600;font-size:.92rem;text-decoration:none;">Contact</a>
+</header>
+
+<div class="portal-hero">
+  <span class="eyebrow">CyCo Pro Media</span>
+  <h1>Client Galleries</h1>
+  <p class="sub">Your photographs, beautifully kept. Open your gallery with the private link shared with you.</p>
+  <div class="rule"></div>
+</div>
+<div class="portal-wrap">
+  <a class="g-card" href="maya-malik/">
+    <img class="cover" src="maya-malik/images/cover.jpg" alt="Maya and Malik wedding">
+    <span class="meta">
+      <h2>Maya &amp; Malik</h2>
+      <p>Wedding . October 17, 2026 . Venue 92</p>
+      <span class="btn">View Gallery</span>
+    </span>
+  </a>
+</div>
+<div class="gal-foot">
+  <span class="sig">CyCo Pro Media</span>
+  Atlanta, GA . <a href="mailto:joffre@cycopromedia.com">joffre@cycopromedia.com</a> . <a href="tel:+14706526060">+1 470 652 6060</a>
+</div>
+</body>
+</html>
